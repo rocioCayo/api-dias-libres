@@ -1,53 +1,29 @@
-# API de días libres
+# API pública de días libres
 
-API REST en Node.js para la tabla `public.dias_libres` de Supabase que aparece en la imagen. La tabla debe tener las columnas `id` (int), `email` (text), `vacation_days` (smallint) y `sick_days` (smallint). La API consulta la tabla existente; no vuelve a insertar las dos filas de la captura.
+API REST en Node.js con los dos registros mostrados en la imagen. Los datos se sirven desde src/server.js; no requiere Supabase ni credenciales.
 
-## Ejecutar en Visual Studio Code o Visual Studio
+## Ejecutar en Visual Studio o Visual Studio Code
 
 1. Abre esta carpeta en el editor.
 2. Instala Node.js 22 o posterior.
-3. Copia `.env.example` como `.env` y configura las variables indicadas abajo.
-4. En la terminal ejecuta `npm install` y después `npm run dev`.
-5. La comprobación pública está en `http://localhost:3000/health`.
+3. En la terminal ejecuta npm install y después npm run dev.
+4. Abre http://localhost:3000/health para comprobar el servidor.
 
-## Variables
-
-- `SUPABASE_URL`: URL del proyecto, en Supabase **Project Settings → API**.
-- `SUPABASE_SERVICE_ROLE_KEY`: clave secreta del servidor, desde el mismo panel. No la compartas ni la pongas en una aplicación de navegador.
-- `API_KEY`: secreto largo y aleatorio que los clientes enviarán como `Authorization: Bearer <API_KEY>`.
-- `PORT`: opcional; Render asigna este valor al servicio.
-
-La captura enseña los datos, pero no las credenciales de Supabase. Mantén `.env` fuera de Git.
-
-## Rutas
-
-`GET /health` no requiere clave. Todas las rutas `/api` requieren el encabezado `Authorization: Bearer <API_KEY>`.
+## Rutas públicas
 
 | Método | Ruta | Acción |
 | --- | --- | --- |
-| GET | `/api/dias-libres` | Lista los registros |
-| GET | `/api/dias-libres/:id` | Busca por id |
-| GET | `/api/dias-libres/email/:email` | Busca por correo |
-| POST | `/api/dias-libres` | Crea un registro |
-| PATCH | `/api/dias-libres/:id` | Actualiza email o saldos |
-| DELETE | `/api/dias-libres/:id` | Elimina un registro |
+| GET | /health | Comprueba que el servicio está activo |
+| GET | /api/dias-libres | Devuelve los dos registros |
+| GET | /api/dias-libres/:id | Busca por id |
+| GET | /api/dias-libres/email/:email | Busca por correo |
 
-Los saldos aceptan enteros de 0 a 32767, como corresponde a `smallint` no negativo. Ejemplo de cuerpo para crear:
+Las rutas aceptan consultas públicas y CORS está habilitado para que una página de otro dominio pueda consumirlas. Las solicitudes distintas de GET reciben 405.
 
-```json
-{
-  "email": "persona@ejemplo.com",
-  "vacation_days": 7,
-  "sick_days": 5
-}
-```
+## Despliegue en Render
 
-## Publicar en Render
+El archivo render.yaml configura un Web Service gratuito y un health check en /health. En Render elige New → Blueprint, usa este repositorio y despliega. La URL del servicio será pública y tendrá el formato https://<servicio>.onrender.com.
 
-El archivo `render.yaml` define un Web Service Node con health check en `/health`. Sube esta carpeta a un repositorio Git y en Render selecciona **New → Blueprint**, conecta el repositorio y crea el servicio `api-dias-libres`. Render generará `API_KEY`; configura allí `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en la configuración del servicio antes de usarlo. Al terminar, la base URL tendrá el formato `https://<servicio>.onrender.com`.
+Ejemplo para otro sitio: llama a fetch con la URL https://TU-SERVICIO.onrender.com/api/dias-libres y convierte la respuesta con response.json().
 
-Ejemplo de consulta (reemplaza los valores localmente):
-
-```bash
-curl -H "Authorization: Bearer TU_API_KEY" https://TU-SERVICIO.onrender.com/api/dias-libres
-```
+Los datos están escritos en el código; para cambiarlos, edita el arreglo rows de src/server.js y vuelve a desplegar.

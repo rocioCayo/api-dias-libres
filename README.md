@@ -22,8 +22,8 @@ Las rutas aceptan consultas públicas y CORS está habilitado para que una pági
 
 ## Despliegue en Render
 
-El archivo render.yaml configura un Web Service gratuito y un health check en /health. En Render elige New → Blueprint, usa este repositorio y despliega. La URL del servicio será pública y tendrá el formato https://<servicio>.onrender.com.
+El servicio público está en https://api-dias-libres.onrender.com. La ruta principal para consumir los datos es https://api-dias-libres.onrender.com/api/dias-libres.
 
-Ejemplo para otro sitio: llama a fetch con la URL https://TU-SERVICIO.onrender.com/api/dias-libres y convierte la respuesta con response.json().
+Ejemplo para otro sitio: const response = await fetch('https://api-dias-libres.onrender.com/api/dias-libres'); después convierte la respuesta con response.json().
 
 Los datos están escritos en el código; para cambiarlos, edita el arreglo rows de src/server.js y vuelve a desplegar.

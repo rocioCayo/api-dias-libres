@@ -1,29 +1,34 @@
 # API pública de días libres
 
-API REST en Node.js con los dos registros mostrados en la imagen. Los datos se sirven desde src/server.js; no requiere Supabase ni credenciales.
+API REST en Node.js con los dos registros mostrados en la imagen. Los datos iniciales están en [0msrc/server.js; no requiere Supabase.
 
-## Ejecutar en Visual Studio o Visual Studio Code
+## Ejecutar en Visual Studio Code
 
-1. Abre esta carpeta en el editor.
-2. Instala Node.js 22 o posterior.
-3. En la terminal ejecuta npm install y después npm run dev.
-4. Abre http://localhost:3000/health para comprobar el servidor.
+1. Instala Node.js 22 o posterior.
+2. Ejecuta [0mnpm install[0m y luego [0mnpm run dev[0m.
+3. Abre [0mhttp://localhost:3000/health[0m.
 
-## Rutas públicas
+## Rutas
 
 | Método | Ruta | Acción |
 | --- | --- | --- |
-| GET | /health | Comprueba que el servicio está activo |
-| GET | /api/dias-libres | Devuelve los dos registros |
-| GET | /api/dias-libres/:id | Busca por id |
-| GET | /api/dias-libres/email/:email | Busca por correo |
+| GET | [0m/health[0m | Verifica que el servicio esté activo |
+| GET | [0m/api/dias-libres[0m | Lista registros |
+| GET | [0m/api/dias-libres/:id[0m | Busca por id |
+| GET | [0m/api/dias-libres/email/:email[0m | Busca por correo |
+| PUT | [0m/api/dias-libres/:id[0m | Actualiza campos del registro |
+| PATCH | [0m/api/dias-libres/:id[0m | Actualiza uno o más campos |
 
-Las rutas aceptan consultas públicas y CORS está habilitado para que una página de otro dominio pueda consumirlas. Las solicitudes distintas de GET reciben 405.
+Los GET son públicos. PUT y PATCH requieren el header [0mAuthorization: Bearer <UPDATE_API_KEY>[0m. Render genera la clave desde la variable secreta [0mUPDATE_API_KEY[0m del servicio. Envía como JSON [0memail[0m, [0mvacation_days[0m y/o [0msick_days[0m. Para la ruta con id [0m1[0m, por ejemplo:
 
-## Despliegue en Render
+[0mPUT https://api-dias-libres.onrender.com/api/dias-libres/1
+Authorization: Bearer TU_UPDATE_API_KEY
+Content-Type: application/json
 
-El servicio público está en https://api-dias-libres.onrender.com. La ruta principal para consumir los datos es https://api-dias-libres.onrender.com/api/dias-libres.
+{"vacation_days":8}[0m
 
-Ejemplo para otro sitio: const response = await fetch('https://api-dias-libres.onrender.com/api/dias-libres'); después convierte la respuesta con response.json().
+Los cambios se guardan en memoria y se pierden si Render reinicia el proceso.
 
-Los datos están escritos en el código; para cambiarlos, edita el arreglo rows de src/server.js y vuelve a desplegar.
+## URL pública
+
+[0mhttps://api-dias-libres.onrender.com/api/dias-libres[0m

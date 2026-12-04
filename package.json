@@ -2,18 +2,14 @@
   "name": "api-dias-libres",
   "version": "1.0.0",
   "private": true,
-  "description": "API REST protegida para consultar y administrar la tabla dias_libres en Supabase.",
+  "description": "API REST pública de solo lectura con los registros dias_libres.",
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
+  "engines": { "node": ">=22" },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.0",
-    "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "helmet": "^8.1.0"
   }

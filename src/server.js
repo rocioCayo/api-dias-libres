@@ -3,8 +3,8 @@ import helmet from 'helmet';
 import { timingSafeEqual } from 'node:crypto';
 
 const rows = [
-  { id: 1, email: 'cayojuarezrocio@gmail.com', vacation_days: 7, sick_days: 5 },
-  { id: 2, email: 'rociicj@gmail.com', vacation_days: 76, sick_days: 5 },
+  { id: 1, email: 'cayojuarezrocio@gmail.com', vacation_days: 100, sick_days: 5 },
+  { id: 2, email: 'rociiicj@gmail.com', vacation_days: 100, sick_days: 5 },
 ];
 
 const app = express();
